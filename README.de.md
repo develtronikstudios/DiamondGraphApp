@@ -51,3 +51,8 @@ soll, also solltest du jede Änderung vorher sehen. Abonniere die Releases diese
 - **In einem öffentlichen Repo sind auch deine Notizen öffentlich.** Passwörter, Tokens, persönliche
   Daten und offene Sicherheitslücken gehören nie hinein.
 - Die Regeln sagen der KI, dass sie nur committen und pushen soll, wenn du oder deine Projektregeln es erlauben.
+
+## Lizenz
+
+Anleitung, Vorlagen und Skripte in diesem Repo stehen unter der [MIT-Lizenz](LICENSE). Die App
+DiamondGraph gehört nicht zu diesem Repo und fällt nicht darunter.

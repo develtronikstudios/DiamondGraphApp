@@ -51,3 +51,8 @@ change first. Watch this repository for releases, then tell your agent:
 - **In a public repository your notes are public too.** Never put passwords, tokens, personal data
   or open security holes into them.
 - The rules tell agents to commit and push only if you or your project's rules allow it.
+
+## License
+
+The guide, templates and scripts in this repository are under the [MIT License](LICENSE). The
+DiamondGraph app is not part of this repository and not covered by it.
