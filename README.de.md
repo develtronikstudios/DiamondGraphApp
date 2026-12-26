@@ -55,16 +55,19 @@ Erst am Gerät prüfen, dann veröffentlichen.
 ```
 
 `Übernahme` ist `automatisch` oder `nachfragen`. Auch bei `automatisch` fragt die App vorher, wenn ein Projekt noch keine `Regeln.md`
-hat, wenn die Regel dort abgelehnt oder geändert wurde oder wenn sie aus einem privaten in ein öffentliches Projekt käme.
+hat, wenn die Regel dort abgelehnt oder geändert wurde oder wenn sie aus einem privaten in ein öffentliches Projekt käme. Entfernt wird eine Regel nie ohne Rückfrage.
 
-`Für` nennt Tags, immer mit `#`. Die Regel kommt dann nur in Projekte, die einen dieser Tags haben. Ohne `Für` ist sie für alle Projekte
-gedacht, in die du schreiben darfst und die einen Notizordner haben. Am einfachsten legst du das alles in der App an. Von Hand stehen die Tags eines Projekts ganz oben in seiner `Regeln.md`:
+`Für` nennt Tags, immer mit `#`. Die Regel kommt dann nur in Projekte, die einen dieser Tags haben. Fehlt das `#`, ignoriert die App
+die Zeile und schlägt die Regel allen Projekten vor. Ohne `Für` ist sie für alle Projekte
+gedacht, in die du schreiben darfst und die einen Notizordner oder schon eine `Regeln.md` haben. Am einfachsten legst du das alles in der App an. Von Hand stehen die Tags eines Projekts ganz oben in seiner `Regeln.md`:
 
 ```markdown
 ---
 tags: [app]
 ---
 ```
+
+Beginnt die Datei schon mit einem Block zwischen `---`, ergänze darin nur die Zeile `tags:`. Setz keinen zweiten Block davor.
 
 **Quelle wählen:** Allgemeine Regeln gelten erst, wenn du ihr Projekt in der App ausgewählt hast, unter „Regeln“, „Allgemeine Regeln aus“. Das
 machst du auf jedem Gerät einmal und nach dem Abmelden neu. Legst du die erste allgemeine Regel in der App an, hast du auf diesem Gerät damit schon gewählt.

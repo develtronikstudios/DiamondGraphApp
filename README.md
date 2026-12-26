@@ -55,16 +55,19 @@ Check on a real device first, then publish.
 ```
 
 `Adoption` is `automatic` or `ask`. Even with `automatic` the app asks first if a project has no `Rules.md` yet, if the rule was
-declined or changed there, or if it would go from a private project into a public one.
+declined or changed there, or if it would go from a private project into a public one. It never removes a rule without asking.
 
-`For` names tags, always with `#`. The rule then only goes to projects that have one of these tags. Without `For` it is meant for every
-project you can write to that has a notes folder. The easiest way to set all this up is in the app. By hand, a project's tags go at the very top of its `Rules.md`:
+`For` names tags, always with `#`. The rule then only goes to projects that have one of these tags. If the `#` is missing, the app ignores
+the line and offers the rule to every project. Without `For` it is meant for every
+project you can write to that has a notes folder or already has a `Rules.md`. The easiest way to set all this up is in the app. By hand, a project's tags go at the very top of its `Rules.md`:
 
 ```markdown
 ---
 tags: [app]
 ---
 ```
+
+If the file already starts with a block between `---` lines, only add the `tags:` line to it. Do not put a second block above it.
 
 **Choose the source:** general rules only apply once you have chosen their project in the app, under “Rules”, “General rules from”. You do
 this once on every device, and again after signing out. If you create the first general rule in the app, you have already chosen on that device.

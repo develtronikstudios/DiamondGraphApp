@@ -100,17 +100,18 @@ happened, what they expected, app version and OS version. Never put tokens, priv
 let your user post it.
 
 ## Remove
-Show your user the list first and wait for a yes. Remove only what the setup added:
+Show your user the list first and wait for a yes. Remove only what the setup added, plus the app's section if they agree:
 - both blocks **including their marker lines**
 - the skill `notizen-aufraeumen/` or `tidy-notes/`, if the setup added it
 - the section `## Rules (DiamondGraph)` or `## Regeln (DiamondGraph)`, which the app may have added: ask about it separately
 - `tools/graphify/ready.sh` and `build.sh`, `graphify-out/`, its line in `.gitignore`, and the lines
   added to `.graphifyignore`
-- files that are empty after that (`AGENTS.md`, `.gitignore`, `.graphifyignore`). If `AGENTS.md` goes, the
+- files that are empty after that (`AGENTS.md`, `CLAUDE.md`, `.gitignore`, `.graphifyignore`). If `AGENTS.md` goes, the
   line `@AGENTS.md` in `CLAUDE.md` goes too, and `CLAUDE.md` itself if nothing else is in it
 - the program itself (`uv tool uninstall graphifyy` or `pipx uninstall graphifyy`) only if your user
   does not need it for other projects. A Python that `uv` downloaded stays; mention it
 
 Keep the notes unless your user explicitly asks you to delete them. Afterwards check with
-`git status -uall` and search for leftover `diamondgraph` markers. Tell your user that agents no longer
-read the notes on their own, and whether the notes are committed.
+`git status -uall` and search for leftover markers (`diamondgraph:` and `diamondgraph-map:`). The entry `diamondgraph-rules` in the
+notes belongs to the app and stays. Tell your user that agents no longer
+read the notes on their own (if the app's section stayed, they still read the rules), and whether the notes are committed.
