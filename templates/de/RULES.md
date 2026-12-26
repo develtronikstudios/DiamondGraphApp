@@ -1,4 +1,4 @@
-<!-- diamondgraph:start 1.0.0 -->
+<!-- diamondgraph:start 1.1.0 -->
 ## Projektnotizen
 
 Entscheidungen, offene Punkte und Projektwissen stehen als einfache Markdown-Dateien in `notes/`.
@@ -13,6 +13,12 @@ Das ist der eine gemeinsame Ort dafür, für Menschen und KI-Agenten.
 - Committen und pushen nur, wenn der Nutzer oder die Projektregeln es erlauben.
 - Nur eintragen, was ein Mensch wirklich entschieden hat. Eigene Vorschläge kommen als Frage nach `Offen.md`.
 - Wird eine Entscheidung ersetzt, die alte mit „ersetzt am …“ kennzeichnen, nicht löschen.
+- **Wer ist dran:** Aufgaben in `Offen.md` stehen unter `## Wartet auf <Name>` (ohne Klammern, z. B. `## Wartet auf Alex`; auch zwei Namen oder „beide“). Für eine
+  einzelne Aufgabe geht `- [ ] Wartet auf <Name>: …`. Was niemandem gehört, steht unter anderen Überschriften.
+  Je Frage eine eigene Aufgabe, damit jede ihre eigene Antwort bekommt.
+- **Antworten:** Menschen antworten direkt unter der Aufgabe: `  - Antwort (Name, JJJJ-MM-TT): …`. Vor der Arbeit
+  danach suchen, umsetzen und die Aufgabe dann streichen; echte Entscheidungen nach `Entscheidungen.md`. Was
+  veröffentlicht, Geld kostet oder löscht, vorher bestätigen lassen. Antworten nie selbst schreiben oder ändern.
 - Nichts doppelt schreiben: Gibt es zu einem Thema schon eine Datei im Repo, dorthin verweisen.
 - **Nie hinein:** Passwörter, Tokens, Schlüssel und deren Speicherorte, Daten von Nutzern oder
   Testern, private Angaben, offene Sicherheitslücken.

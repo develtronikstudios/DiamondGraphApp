@@ -31,6 +31,7 @@ existing files. You can also copy the files from [`templates/en`](templates/en) 
 
 - **DiamondGraph** ([install](#install-the-app)): signs in with GitHub, shows the notes from
   every repository you share with it and pushes every change directly.
+  Every task has a field for your answer (app version 1.2.1 or newer). Tasks under `## Waiting for <name>` are listed separately.
 - **Obsidian**, any editor, or github.com work just as well.
 
 ## Install the app
@@ -70,7 +71,7 @@ needs Bash plus `uv` or `pipx` (on Windows: Git Bash or WSL). The setup asks whe
 Nothing updates itself, on purpose: these files tell an AI what to do, so you should see every
 change first. Watch this repository for releases, then tell your agent:
 
-> Update the DiamondGraph notes setup. Show me the changes first.
+> Update the DiamondGraph notes setup, following AGENT-SETUP.md in https://github.com/develtronikstudios/DiamondGraphApp. Show me the changes first.
 
 ## Before you start
 

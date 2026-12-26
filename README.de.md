@@ -31,6 +31,7 @@ Die KI zeigt dir ihren Plan, wartet auf dein Ja und legt dann die Notizen an. Vo
 
 - **DiamondGraph** ([installieren](#app-installieren)): meldet sich mit GitHub an, zeigt die Notizen
   aus allen Repos, die du dafür freigibst, und pusht jede Änderung direkt.
+  Unter jeder Aufgabe ist ein Feld für deine Antwort (ab App-Version 1.2.1). Aufgaben unter `## Wartet auf <Name>` zeigt sie getrennt an.
 - **Obsidian**, jeder Editor oder github.com gehen genauso.
 
 ## App installieren
@@ -70,7 +71,7 @@ lokal und braucht Bash und `uv` oder `pipx` (unter Windows Git Bash oder WSL). B
 Nichts aktualisiert sich von selbst, und das ist Absicht: Diese Dateien sagen einer KI, was sie tun
 soll, also solltest du jede Änderung vorher sehen. Abonniere die Releases dieses Repos und sag dann:
 
-> Aktualisiere das DiamondGraph-Notizsystem. Zeig mir vorher die Änderungen.
+> Aktualisiere das DiamondGraph-Notizsystem nach AGENT-SETUP.md in https://github.com/develtronikstudios/DiamondGraphApp. Zeig mir vorher die Änderungen.
 
 ## Bevor du anfängst
 

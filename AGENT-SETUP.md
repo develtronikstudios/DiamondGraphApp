@@ -4,7 +4,7 @@ You are an AI coding agent and your user asked you to set up or update the Diamo
 their project. Your user's instructions and the project's own rules always win over this file.
 
 ## Ground rules
-- Work from a release tag of this repository (`v1.0.0`), not from the default branch. The file `VERSION`
+- Work from a release tag of this repository (`v1.1.0`), not from the default branch. The file `VERSION`
   holds the same number without the `v`. If there is no release, tell your user and ask whether to continue with the
   default branch (update: compare with `VERSION` there). In that case add the commit to the markers,
   for example `1.0.0+30ce535`, so that a later update knows what was installed.
@@ -19,16 +19,19 @@ their project. Your user's instructions and the project's own rules always win o
 
 ## Install
 1. **Look first.** Read the existing rules file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
-   `.cursor/rules/`, `.github/copilot-instructions.md`) and look for a notes folder (`notes/`,
-   `obsidian/`, `docs/decisions/`). If the marker `diamondgraph:start` is already there, go to **Update**.
+   `.cursor/rules/`, `.github/copilot-instructions.md`) and look for a notes folder (`diamondgraph/`,
+   `notes/`, `obsidian/`, `docs/decisions/`). If the marker `diamondgraph:start` is already there, go to **Update**.
 2. **Agree with your user** on three things, together with the plan. Suggest the defaults and ask once:
-   - Folder: an existing notes folder, otherwise `notes/`
+   - Folder: keep an existing notes folder, otherwise `notes/`. The app finds `diamondgraph/`, `notes/` and `obsidian/` at
+     the top level by itself; any other folder can be chosen per project in the app settings
    - Language: the language your user writes in. Use `templates/de` for German, otherwise
-     `templates/en`, translated if needed (file names too)
+     `templates/en`, translated if needed (file names too). Do not translate the words the app looks for: use
+     `Waiting for`/`Wartet auf` and `Answer`/`Antwort` in every language
    - Code map with graphify: yes or no. Suggest it only if the project has more code than an
      agent can read in one go (rule of thumb: over 20 source files), otherwise mention it in one sentence
 3. **Create the notes** from the templates. Leave existing files as they are; you may offer to
-   add missing sections. Fill `Start.md` from the README
+   add missing sections. If `Open.md` has the heading "Waiting for an answer" or "Wartet auf eine Antwort", offer to rename
+   only that line to "Open questions" or "Offene Fragen": the app would read it as a name. Fill `Start.md` from the README
    and the code, only with things you verified; leave out what you cannot verify. Leave `Decisions.md` empty: do not guess decisions
    from the code or the history. Put questions into `Open.md`.
 4. **Add the rules.** Append the content of `RULES.md` from the template folder to the rules file
@@ -39,8 +42,11 @@ their project. Your user's instructions and the project's own rules always win o
      line `@AGENTS.md`, because Claude Code reads `CLAUDE.md`.
 
    Keep both marker lines. The version in them must match the release you installed from.
-5. **Code map**, only if your user said yes: see below.
-6. **Check:** nothing outside your list changed (`git status -uall`, and `git diff` for files
+5. **Skill for tidying up** (optional, offer it in one sentence): copy `notizen-aufraeumen/` (German) or `tidy-notes/` from the
+   template folder to where the agent looks for skills, `.claude/skills/` for Claude Code. Adjust the folder and file
+   names in it. If the agent has no skills, skip it. Never overwrite a skill of the same name.
+6. **Code map**, only if your user said yes: see below.
+7. **Check:** nothing outside your list changed (`git status -uall`, and `git diff` for files
    that existed before), links work, markers are in place. Then tell your user in a few sentences what is
    there, how to use it and that nothing is committed yet (if so).
 
@@ -48,13 +54,14 @@ their project. Your user's instructions and the project's own rules always win o
 There are up to two blocks in the rules file: `diamondgraph` (notes) and `diamondgraph-map` (code map).
 
 1. Read the installed version from the markers and the newest one from the latest release. If they are
-   equal (same version and no commit in the marker), check that all parts are there, offer to add what is missing (for example the code map), and stop.
+   equal (same version, and the same commit if the marker has one), check that all parts are there, offer to add what is missing (for example the code map), and stop.
 2. Read `CHANGELOG.md` between the two versions. Show your user the exact differences and wait for a yes.
 3. Find out what your user changed: compare each block and each file in `tools/graphify/` with the
    version at the installed tag or commit. If a block was translated, compare the meaning, not the text. Keep those changes, merge them and point them out.
 4. Replace each block **including both marker lines**, so that the marker carries the new version. Keep
    the folder, the file names and the language chosen at install. Update `tools/graphify/` if installed.
-   Never touch the notes themselves.
+   If the tidy-up skill is installed, compare and merge it the same way; if not, offer it.
+   Never touch the notes themselves, except for a change the changelog names and your user agreed to.
 
 ## Code map with graphify (optional)
 [graphify](https://github.com/Graphify-Labs/graphify) is a separate Apache-2.0 project. It installs a
@@ -88,6 +95,7 @@ let your user post it.
 ## Remove
 Show your user the list first and wait for a yes. Remove only what the setup added:
 - both blocks **including their marker lines**
+- the skill `notizen-aufraeumen/` or `tidy-notes/`, if the setup added it
 - `tools/graphify/ready.sh` and `build.sh`, `graphify-out/`, its line in `.gitignore`, and the lines
   added to `.graphifyignore`
 - files that are empty after that (`AGENTS.md`, `.gitignore`, `.graphifyignore`). If `AGENTS.md` goes, the
