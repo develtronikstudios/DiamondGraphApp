@@ -80,6 +80,11 @@ Create or extend the files below, never overwrite existing ones:
    If the shell does not find `graphify`, it is in `~/.local/bin`: run
    `export PATH="$HOME/.local/bin:$PATH"` first.
 
+## If your user has a problem with the app
+Point them to "Report a problem" in the app settings or to https://develtronikstudios.com/discord/. You may draft the report: what they did, what
+happened, what they expected, app version and OS version. Never put tokens, private notes or repository contents into it, and
+let your user post it.
+
 ## Remove
 Show your user the list first and wait for a yes. Remove only what the setup added:
 - both blocks **including their marker lines**

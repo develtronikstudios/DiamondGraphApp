@@ -29,9 +29,35 @@ existing files. You can also copy the files from [`templates/en`](templates/en) 
 
 ## Read and edit the notes
 
-- **DiamondGraph** (iPhone and Android, in development): signs in with GitHub, shows the notes from
+- **DiamondGraph** ([install](#install-the-app)): signs in with GitHub, shows the notes from
   every repository you share with it and pushes every change directly.
 - **Obsidian**, any editor, or github.com work just as well.
+
+## Install the app
+
+DiamondGraph is free and needs Android 7 or iOS 16, or newer.
+
+**Android (closed test on Google Play)**
+
+1. Join the [Google Group for testers](https://groups.google.com/g/diamondgraph-tester).
+2. Open the [test link](https://play.google.com/apps/testing/com.develtronikstudios.diamondgraph) with the same Google account and confirm that you want to become a tester.
+3. Install the app through the Google Play link on that page. Updates then arrive through Google Play as usual.
+
+If the test link says the app is not available, first check that you are signed in with the account from step 1.
+Right after joining, it can take a while until the link works.
+
+**iPhone:** the app will be in the App Store as soon as Apple has approved it.
+
+There is more about the app at [develtronikstudios.com/diamondgraph](https://develtronikstudios.com/diamondgraph/).
+
+## Report a problem
+
+- **In the app:** Settings, then “Report a problem”. This copies the app version and OS version and opens our
+  Discord server. Paste both into your message.
+- **Without the app:** go straight to [Discord](https://develtronikstudios.com/discord/).
+
+Tell us what you did, what happened and what you expected. A screenshot helps. Many people can read the server:
+do not post tokens, private notes or anything from private repositories.
 
 ## Optional: a map of your code
 

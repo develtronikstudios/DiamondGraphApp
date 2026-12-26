@@ -29,9 +29,35 @@ Die KI zeigt dir ihren Plan, wartet auf dein Ja und legt dann die Notizen an. Vo
 
 ## Notizen lesen und bearbeiten
 
-- **DiamondGraph** (iPhone und Android, in Entwicklung): meldet sich mit GitHub an, zeigt die Notizen
+- **DiamondGraph** ([installieren](#app-installieren)): meldet sich mit GitHub an, zeigt die Notizen
   aus allen Repos, die du dafür freigibst, und pusht jede Änderung direkt.
 - **Obsidian**, jeder Editor oder github.com gehen genauso.
+
+## App installieren
+
+DiamondGraph ist kostenlos und läuft ab Android 7 und iOS 16.
+
+**Android (geschlossener Test bei Google Play)**
+
+1. Tritt der [Google-Gruppe der Tester](https://groups.google.com/g/diamondgraph-tester) bei.
+2. Öffne den [Testlink](https://play.google.com/apps/testing/com.develtronikstudios.diamondgraph) mit demselben Google-Konto und bestätige, dass du Tester werden willst.
+3. Installiere die App über den Link zu Google Play auf dieser Seite. Updates kommen danach wie gewohnt über Google Play.
+
+Zeigt der Testlink, dass die App nicht verfügbar ist, prüfe zuerst, ob du mit dem Konto aus Schritt 1 angemeldet
+bist. Direkt nach dem Beitritt kann es etwas dauern, bis der Link geht.
+
+**iPhone:** Die App erscheint im App Store, sobald Apple sie freigegeben hat.
+
+Mehr zur App steht auf [develtronikstudios.com/diamondgraph](https://develtronikstudios.com/diamondgraph/).
+
+## Fehler melden
+
+- **In der App:** Einstellungen, dann „Fehler melden“. Das kopiert App-Version und Betriebssystem und öffnet
+  unseren Discord-Server. Füge beides in deine Nachricht ein.
+- **Ohne die App:** direkt auf [Discord](https://develtronikstudios.com/discord/).
+
+Schreib dazu, was du getan hast, was passiert ist und was du erwartet hast. Ein Screenshot hilft. Der Server ist
+für viele lesbar: Poste keine Tokens, keine privaten Notizen und nichts aus privaten Repos.
 
 ## Zusatz: eine Karte deines Codes
 
