@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+- New: a list of common mistakes and gaps, in [English](templates/en/check-pitfalls/PITFALLS.md) and
+  [German](templates/de/fehler-pruefen/FEHLERLISTE.md), with how to check and fix each one. The optional skill `check-pitfalls` / `fehler-pruefen`
+  works through it and fixes small, proven findings if you agree. Open security holes are only told to you, never written into the notes.
+- The list grows with every release. **When updating:** offer the skill if it is missing. If it is installed, offer to check the new entries.
+- New entries in this version: all of them (first version of the list).
+
 ## 1.2.0
 - New note `Rules.md` / `Regeln.md`: what applies in the project. Agents read and follow it before working.
 - General rules for several projects live in `General rules.md` / `Allgemeine Regeln.md` of one project. The app brings them into

@@ -76,6 +76,20 @@ Whoever may write to that project has a say in the rules, so only choose one whe
 The app keeps track of your decisions in the entry `diamondgraph-rules` at the top of `Rules.md`. A rule you declined and that is not in the project only
 appears there as `~` and a checksum, without its title. Please do not edit this entry by hand.
 
+## Find and fix known mistakes
+
+The same mistakes happen to almost everyone who builds apps, servers, bots and games. We collect them, described
+in general terms, in a [list of pitfalls](templates/en/check-pitfalls/PITFALLS.md): what goes wrong, how to check it, how to fix it. Your AI
+can check your project with it and fix small, proven mistakes right away if you agree. If you chose this during setup, just say:
+
+> Check the project with the list of pitfalls and fix what is small and proven.
+
+When there are new entries, there is a new release. During an [update](#update) the AI offers to check only what is new.
+The list does not replace a security review by experts. The AI tells open security holes only to you and does not write them into the notes.
+
+**Is an entry missing?** Tell us on [Discord](https://develtronikstudios.com/discord/), in general terms and without details about a
+project where the hole is still open. Please do not describe holes in DiamondGraph itself there in public, write to info@develtronikstudios.com instead.
+
 ## Install the app
 
 DiamondGraph is free and needs Android 7 or iOS 16, or newer.

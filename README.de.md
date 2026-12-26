@@ -76,6 +76,20 @@ Wer in dieses Projekt schreiben darf, bestimmt die Regeln mit. Nimm also nur ein
 Deine Entscheidungen merkt sich die App im Vermerk `diamondgraph-rules` ganz oben in `Regeln.md`. Eine abgelehnte Regel, die nicht im
 Projekt steht, erscheint dort nur als `~` mit Prüfsumme, ohne ihren Titel. Bitte ändere den Vermerk nicht von Hand.
 
+## Bekannte Fehler finden und beheben
+
+Beim Bauen von Apps, Servern, Bots und Spielen passieren fast jedem dieselben Fehler. Wir sammeln sie, allgemein
+beschrieben, in einer [Fehlerliste](templates/de/fehler-pruefen/FEHLERLISTE.md): was schiefgeht, wie man es prüft, wie man es behebt. Deine
+KI kann dein Projekt damit prüfen und kleine, belegte Fehler gleich beheben, wenn du zustimmst. Hast du das beim Einrichten mit ausgewählt, sag einfach:
+
+> Prüfe das Projekt mit der Fehlerliste und behebe, was klein und belegt ist.
+
+Kommen neue Einträge dazu, erscheint ein neues Release. Beim [Aktualisieren](#aktualisieren) bietet dir die KI an, nur das Neue zu prüfen.
+Die Liste ersetzt keine Sicherheitsprüfung durch Fachleute. Offene Sicherheitslücken nennt die KI nur dir und schreibt sie nicht in die Notizen.
+
+**Dir fehlt ein Eintrag?** Schreib uns auf [Discord](https://develtronikstudios.com/discord/), allgemein und ohne Angaben zu einem
+Projekt, in dem die Lücke noch offen ist. Lücken in DiamondGraph selbst bitte nicht dort öffentlich beschreiben, sondern an info@develtronikstudios.com schreiben.
+
 ## App installieren
 
 DiamondGraph ist kostenlos und läuft ab Android 7 und iOS 16.

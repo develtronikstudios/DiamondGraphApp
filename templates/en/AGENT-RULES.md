@@ -1,4 +1,4 @@
-<!-- diamondgraph:start 1.2.0 -->
+<!-- diamondgraph:start 1.3.0 -->
 ## Project notes
 
 Decisions, open points and project knowledge live in `notes/` as plain Markdown. It is the one shared

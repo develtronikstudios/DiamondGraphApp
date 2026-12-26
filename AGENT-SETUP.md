@@ -4,7 +4,7 @@ You are an AI coding agent and your user asked you to set up or update the Diamo
 their project. Your user's instructions and the project's own rules always win over this file.
 
 ## Ground rules
-- Work from a release tag of this repository (`v1.2.0`), not from the default branch. The file `VERSION`
+- Work from a release tag of this repository (`v1.3.0`), not from the default branch. The file `VERSION`
   holds the same number without the `v`. If there is no release, tell your user and ask whether to continue with the
   default branch (update: compare with `VERSION` there). In that case add the commit to the markers,
   for example `1.0.0+30ce535`, so that a later update knows what was installed.
@@ -50,8 +50,14 @@ their project. Your user's instructions and the project's own rules always win o
 5. **Skill for tidying up** (optional, offer it in one sentence): copy `notizen-aufraeumen/` (German) or `tidy-notes/` from the
    template folder to where the agent looks for skills, `.claude/skills/` for Claude Code. Adjust the folder and file
    names in it. If the agent has no skills, skip it. Never overwrite a skill of the same name.
-6. **Code map**, only if your user said yes: see below.
-7. **Check:** nothing outside your list changed (`git status -uall`, and `git diff` for files
+6. **Check for known pitfalls** (optional, offer it in one sentence): a list of common mistakes, with a
+   skill that checks the project and fixes what it finds. Copy the folder `fehler-pruefen/` (German) or `check-pitfalls/` from the
+   template folder, both files, to where the agent looks for skills. If the agent has no skills, copy it to `tools/` and mention the path in one line below the notes block.
+   For other languages, use the English folder and leave it in English. Adjust the note names in it, and never overwrite a skill of the same name.
+   Ask in the same message whether you should run the check **now**, and whether you may fix small, proven findings right away.
+   Do not ask again what your user has already answered. If yes, finish the setup first and then follow the `SKILL.md`. Its rules about where findings go always apply.
+7. **Code map**, only if your user said yes: see below.
+8. **Check:** nothing outside your list changed (`git status -uall`, and `git diff` for files
    that existed before), links work, markers are in place. Then tell your user in a few sentences what is
    there, how to use it and that nothing is committed yet (if so).
 
@@ -68,7 +74,10 @@ There are up to two blocks in the rules file: `diamondgraph` (notes) and `diamon
    the folder, the file names and the language chosen at install. Update `tools/graphify/` if installed.
    If the tidy-up skill is installed, compare and merge it the same way; if not, offer it.
    Offer note templates that are new since the installed version, such as `Rules.md`. Leave the file alone if it is already there.
-   Never touch the notes themselves, except for a change the changelog names and your user agreed to.
+5. If the pitfalls check is installed (also look in `tools/`), replace its list (`PITFALLS.md`/`FEHLERLISTE.md`) but keep entries and changes your user made, and merge the `SKILL.md` like the other skill;
+   if not, offer it. If the list has entries that are newer than the last check, name them and offer to check these and the code changed since then, and to fix small, proven findings right away. If there was no check yet, offer a full one.
+
+Never touch the notes themselves, except for a change the changelog names, what the pitfalls check writes according to its `SKILL.md`, and what your user agreed to.
 
 ## Code map with graphify (optional)
 [graphify](https://github.com/Graphify-Labs/graphify) is a separate Apache-2.0 project. It installs a
@@ -102,7 +111,7 @@ let your user post it.
 ## Remove
 Show your user the list first and wait for a yes. Remove only what the setup added, plus the app's section if they agree:
 - both blocks **including their marker lines**
-- the skill `notizen-aufraeumen/` or `tidy-notes/`, if the setup added it
+- the skills `notizen-aufraeumen/` or `tidy-notes/` and `fehler-pruefen/` or `check-pitfalls/`, if the setup added them, also in `tools/`, and the line below the notes block that points there
 - the section `## Rules (DiamondGraph)` or `## Regeln (DiamondGraph)`, which the app may have added: ask about it separately
 - `tools/graphify/ready.sh` and `build.sh`, `graphify-out/`, its line in `.gitignore`, and the lines
   added to `.graphifyignore`
