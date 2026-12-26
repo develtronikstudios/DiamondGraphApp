@@ -4,7 +4,7 @@ You are an AI coding agent and your user asked you to set up or update the Diamo
 their project. Your user's instructions and the project's own rules always win over this file.
 
 ## Ground rules
-- Work from a release tag of this repository (`v1.1.0`), not from the default branch. The file `VERSION`
+- Work from a release tag of this repository (`v1.2.0`), not from the default branch. The file `VERSION`
   holds the same number without the `v`. If there is no release, tell your user and ask whether to continue with the
   default branch (update: compare with `VERSION` there). In that case add the commit to the markers,
   for example `1.0.0+30ce535`, so that a later update knows what was installed.
@@ -26,7 +26,9 @@ their project. Your user's instructions and the project's own rules always win o
      the top level by itself; any other folder can be chosen per project in the app settings
    - Language: the language your user writes in. Use `templates/de` for German, otherwise
      `templates/en`, translated if needed (file names too). Do not translate the words the app looks for: use
-     `Waiting for`/`Wartet auf` and `Answer`/`Antwort` in every language
+     `Waiting for`/`Wartet auf` and `Answer`/`Antwort` in every language. The same goes for the file names `Rules.md`/`Regeln.md` and
+     `General rules.md`/`Allgemeine Regeln.md`, their headings `General rules`/`Allgemeine Regeln`, and `Adoption`/`Übernahme`, `automatic`/`automatisch`,
+     `ask`/`nachfragen`, `For`/`Für`
    - Code map with graphify: yes or no. Suggest it only if the project has more code than an
      agent can read in one go (rule of thumb: over 20 source files), otherwise mention it in one sentence
 3. **Create the notes** from the templates. Leave existing files as they are; you may offer to
@@ -34,7 +36,9 @@ their project. Your user's instructions and the project's own rules always win o
    only that line to "Open questions" or "Offene Fragen": the app would read it as a name. Fill `Start.md` from the README
    and the code, only with things you verified; leave out what you cannot verify. Leave `Decisions.md` empty: do not guess decisions
    from the code or the history. Put questions into `Open.md`.
-4. **Add the rules.** Append the content of `RULES.md` from the template folder to the rules file
+   Leave `Rules.md` empty as well, unless your user tells you a rule. Tell them that once this file exists, the app may bring in general
+   rules they set to `automatic`. Do not create `General rules.md` yourself: it belongs in one project only and your user decides which one.
+4. **Add the rules.** Append the content of `AGENT-RULES.md` from the template folder to the rules file
    the project already uses, with `notes/` and the file names adjusted.
    - Exactly one rules file: append to it, whatever it is called.
    - Several: put the block into one and let the others point to it.
@@ -42,6 +46,7 @@ their project. Your user's instructions and the project's own rules always win o
      line `@AGENTS.md`, because Claude Code reads `CLAUDE.md`.
 
    Keep both marker lines. The version in them must match the release you installed from.
+   If the rules file already points to `Rules.md`/`Regeln.md` (the app adds a section `## Rules (DiamondGraph)`), leave that alone.
 5. **Skill for tidying up** (optional, offer it in one sentence): copy `notizen-aufraeumen/` (German) or `tidy-notes/` from the
    template folder to where the agent looks for skills, `.claude/skills/` for Claude Code. Adjust the folder and file
    names in it. If the agent has no skills, skip it. Never overwrite a skill of the same name.
@@ -61,6 +66,7 @@ There are up to two blocks in the rules file: `diamondgraph` (notes) and `diamon
 4. Replace each block **including both marker lines**, so that the marker carries the new version. Keep
    the folder, the file names and the language chosen at install. Update `tools/graphify/` if installed.
    If the tidy-up skill is installed, compare and merge it the same way; if not, offer it.
+   Offer note templates that are new since the installed version, such as `Rules.md`. Leave the file alone if it is already there.
    Never touch the notes themselves, except for a change the changelog names and your user agreed to.
 
 ## Code map with graphify (optional)

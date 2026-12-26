@@ -1,4 +1,4 @@
-<!-- diamondgraph-map:start 1.1.0 -->
+<!-- diamondgraph-map:start 1.2.0 -->
 ## Code map (graphify)
 
 `graphify-out/` holds a map of the code. It is built locally and not committed. If it or the

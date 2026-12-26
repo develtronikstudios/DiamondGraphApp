@@ -7,6 +7,7 @@ Ein bis zwei Sätze: Was ist es, für wen ist es?
 ## Notizen
 - [Entscheidungen](Entscheidungen.md): was festgelegt ist und warum
 - [Offen](Offen.md): was fehlt oder auf eine Antwort wartet
+- [Regeln](Regeln.md): was in diesem Projekt gilt
 - [Wissen](Wissen.md): Technik, Abläufe, Stolperfallen
 
 ## Weitere Dateien im Repo

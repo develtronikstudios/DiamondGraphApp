@@ -9,7 +9,7 @@ Goal: nobody who reads the notes gets a wrong picture. Correct things, do not re
 ## Steps
 
 1. Get the latest state from Git. If local changes prevent that, stop and say so. Then read `Start.md`, `Decisions.md`,
-   `Open.md` and `Knowledge.md` in `notes/` completely.
+   `Open.md`, `Knowledge.md` and, if it exists, `Rules.md` in `notes/` completely.
 2. Check every statement that can be checked against its source:
    - versions against the project files
    - files, folders, commands and links that are mentioned: do they still exist?
@@ -26,7 +26,7 @@ Goal: nobody who reads the notes gets a wrong picture. Correct things, do not re
 - **Correct directly:** whatever can be proven.
 - **`Open.md`:** remove finished points only with proof. A test by people counts as done only when they say so.
 - **`Decisions.md`:** never delete or reinterpret. Mark what is outdated with "replaced on …".
-- **Answers** written by people: never change them.
+- **Answers** written by people and **`Rules.md`**: never change them. Put outdated rules into `Open.md` as a question.
 - **Contradictions you cannot resolve:** do not guess, add a question to `Open.md`. If something merely cannot be checked, only
   mention it in your result.
 - Shorten duplicates to one place and link to it.

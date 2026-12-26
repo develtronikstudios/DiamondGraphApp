@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+- New note `Rules.md` / `Regeln.md`: what applies in the project. Agents read and follow it before working.
+- General rules for several projects live in `General rules.md` / `Allgemeine Regeln.md` of one project. The app brings them into the other
+  projects (from version 1.3.0) and keeps track in the entry `diamondgraph-rules`, which agents never change.
+- Rules: put what people are likely to copy in backticks. One tap in the app copies it (from version 1.3.0).
+- The template with the rules block for agents is now called `AGENT-RULES.md` (before: `RULES.md`), because `Rules.md` and `RULES.md`
+  are the same file on macOS and Windows.
+- **When updating:** offer the new `Rules.md`. Existing notes stay as they are.
+
 ## 1.1.0
 - Rules: tasks are sorted by whose turn it is (`## Waiting for <name>`), people answer right below a task, agents look for
   those answers, act on them and never write or change them. The app separates tasks and has an answer field from version 1.2.1.

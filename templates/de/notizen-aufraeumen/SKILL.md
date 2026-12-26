@@ -9,7 +9,7 @@ Ziel: Wer die Notizen liest, bekommt keinen falschen Stand. Es geht ums Berichti
 ## Ablauf
 
 1. Neuesten Stand aus Git holen. Klappt das wegen lokaler Änderungen nicht, anhalten und melden. Dann `Start.md`,
-   `Entscheidungen.md`, `Offen.md` und `Wissen.md` in `notes/` ganz lesen.
+   `Entscheidungen.md`, `Offen.md`, `Wissen.md` und, falls vorhanden, `Regeln.md` in `notes/` ganz lesen.
 2. Jede prüfbare Aussage gegen die Quelle halten:
    - Versionen gegen die Projektdateien
    - genannte Dateien, Ordner, Befehle und Links: gibt es sie noch?
@@ -26,7 +26,7 @@ Ziel: Wer die Notizen liest, bekommt keinen falschen Stand. Es geht ums Berichti
 - **Direkt berichtigen:** was sich eindeutig belegen lässt.
 - **`Offen.md`:** Erledigtes nur streichen, wenn es belegt ist. Ein Test durch Menschen gilt erst als erledigt, wenn sie es sagen.
 - **`Entscheidungen.md`:** nie löschen oder umdeuten. Überholtes mit „ersetzt am …“ kennzeichnen.
-- **Antworten** von Menschen nie ändern.
+- **Antworten** von Menschen und **`Regeln.md`** nie ändern. Veraltete Regeln als Frage nach `Offen.md`.
 - **Unklare Widersprüche:** nicht raten, als Frage nach `Offen.md`. Was sich nur nicht prüfen lässt, bloß im Ergebnis nennen.
 - Doppeltes auf eine Stelle kürzen und dorthin verweisen.
 - Das Datum bei „Stand“ in `Start.md` nur ändern, wenn der ganze Absatz geprüft ist.

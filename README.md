@@ -5,7 +5,7 @@
 Notes that you **and** your AI coding agents keep together, right inside your Git repository.
 
 AI agents forget everything between sessions. You explain the same decision again, or the agent
-quietly builds something you already ruled out. This guide fixes that with four small Markdown files
+quietly builds something you already ruled out. This guide fixes that with five small Markdown files
 that every agent reads before it starts and updates when it is done.
 
 | File | What goes in |
@@ -13,6 +13,7 @@ that every agent reads before it starts and updates when it is done.
 | `Start.md` | What the project is and where it stands |
 | `Decisions.md` | What was decided, by whom and why |
 | `Open.md` | What is missing or waiting for an answer |
+| `Rules.md` | What applies to everyone in this project, AI agents included |
 | `Knowledge.md` | Pitfalls and how things work |
 
 No server, no account with us, no lock-in. It is plain Markdown in your repo.
@@ -33,6 +34,30 @@ existing files. You can also copy the files from [`templates/en`](templates/en) 
   every repository you share with it and pushes every change directly.
   Every task has a field for your answer (app version 1.2.1 or newer). Tasks under `## Waiting for <name>` are listed separately.
 - **Obsidian**, any editor, or github.com work just as well.
+
+## Rules for all projects
+
+From version 1.3.0, DiamondGraph helps with rules you do not want to write again in every project:
+
+- **Per project:** `Rules.md` in the notes folder. `## Own rules` holds what applies only here.
+- **For several projects:** `General rules.md` in the notes folder of *one* project. Every heading `## …` is a rule.
+  The app brings them into the `Rules.md` of the other projects, automatically or after asking.
+
+```markdown
+# General rules
+
+## Test before every release
+
+- Adoption: ask
+- For: #app
+
+Check on a real device first, then publish.
+```
+
+`Adoption` is `automatic` or `ask`. `For` names tags: the rule only goes to projects whose `Rules.md` has one of them at the
+top, for example `tags: [app]`. Without `For` it applies everywhere. The easiest way to set up both is in the app.
+
+Whoever may write to the project with the general rules has a say in them.
 
 ## Install the app
 

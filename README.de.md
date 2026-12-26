@@ -5,7 +5,7 @@
 Notizen, die du **und** deine KI-Agenten gemeinsam pflegen, direkt in deinem Git-Repo.
 
 KI-Agenten vergessen zwischen zwei Sitzungen alles. Du erklärst dieselbe Entscheidung noch einmal,
-oder die KI baut still etwas, das du längst ausgeschlossen hattest. Dagegen helfen vier kleine
+oder die KI baut still etwas, das du längst ausgeschlossen hattest. Dagegen helfen fünf kleine
 Markdown-Dateien, die jede KI vor der Arbeit liest und danach aktualisiert.
 
 | Datei | Was hineinkommt |
@@ -13,6 +13,7 @@ Markdown-Dateien, die jede KI vor der Arbeit liest und danach aktualisiert.
 | `Start.md` | Was das Projekt ist und wo es steht |
 | `Entscheidungen.md` | Was festgelegt wurde, von wem und warum |
 | `Offen.md` | Was fehlt oder auf eine Antwort wartet |
+| `Regeln.md` | Was in diesem Projekt für alle gilt, auch für KIs |
 | `Wissen.md` | Stolperfallen und wie etwas funktioniert |
 
 Kein Server, kein Konto bei uns, keine Bindung. Es ist einfaches Markdown in deinem Repo.
@@ -33,6 +34,30 @@ Die KI zeigt dir ihren Plan, wartet auf dein Ja und legt dann die Notizen an. Vo
   aus allen Repos, die du dafür freigibst, und pusht jede Änderung direkt.
   Unter jeder Aufgabe ist ein Feld für deine Antwort (ab App-Version 1.2.1). Aufgaben unter `## Wartet auf <Name>` zeigt sie getrennt an.
 - **Obsidian**, jeder Editor oder github.com gehen genauso.
+
+## Regeln für alle Projekte
+
+Ab Version 1.3.0 hilft DiamondGraph bei Regeln, die du nicht in jedem Projekt neu schreiben willst:
+
+- **Je Projekt:** `Regeln.md` im Notizordner. Unter `## Eigene Regeln` steht, was nur hier gilt.
+- **Für mehrere Projekte:** `Allgemeine Regeln.md` im Notizordner *eines* Projekts. Jede Überschrift `## …` ist eine Regel.
+  Die App bringt sie in die `Regeln.md` der anderen Projekte, automatisch oder nach Rückfrage.
+
+```markdown
+# Allgemeine Regeln
+
+## Vor jeder Version testen
+
+- Übernahme: nachfragen
+- Für: #app
+
+Erst am Gerät prüfen, dann veröffentlichen.
+```
+
+`Übernahme` ist `automatisch` oder `nachfragen`. `Für` nennt Tags: Die Regel kommt nur in Projekte, in deren `Regeln.md` oben
+einer davon steht, zum Beispiel `tags: [app]`. Ohne `Für` gilt sie überall. Am einfachsten legst du beides in der App an.
+
+Wer in das Projekt mit den allgemeinen Regeln schreiben darf, bestimmt sie mit.
 
 ## App installieren
 
