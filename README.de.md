@@ -32,7 +32,7 @@ Die KI zeigt dir ihren Plan, wartet auf dein Ja und legt dann die Notizen an. Vo
 
 - **DiamondGraph** ([installieren](#app-installieren)): meldet sich mit GitHub an, zeigt die Notizen
   aus allen Repos, die du dafür freigibst, und pusht jede Änderung direkt.
-  Unter jeder Aufgabe ist ein Feld für deine Antwort (ab App-Version 1.2.1). Aufgaben unter `## Wartet auf <Name>` zeigt sie getrennt an.
+  Unter deinen Aufgaben und denen ohne Namen ist ein Feld für deine Antwort (ab App-Version 1.2.1). Aufgaben unter `## Wartet auf <Name>` zeigt sie getrennt an.
 - **Obsidian**, jeder Editor oder github.com gehen genauso.
 
 ## Regeln für alle Projekte
@@ -41,7 +41,7 @@ Ab Version 1.3.0 hilft DiamondGraph bei Regeln, die du nicht in jedem Projekt ne
 
 - **Je Projekt:** `Regeln.md` im Notizordner. Unter `## Eigene Regeln` steht, was nur hier gilt.
 - **Für mehrere Projekte:** `Allgemeine Regeln.md` im Notizordner *eines* Projekts. Jede Überschrift `## …` ist eine Regel.
-  Die App bringt sie in die `Regeln.md` der anderen Projekte, automatisch oder nach Rückfrage.
+  Die App bringt sie in die `Regeln.md` deiner Projekte, auch in die dieses Projekts, automatisch oder nach Rückfrage.
 
 ```markdown
 # Allgemeine Regeln
@@ -54,10 +54,24 @@ Ab Version 1.3.0 hilft DiamondGraph bei Regeln, die du nicht in jedem Projekt ne
 Erst am Gerät prüfen, dann veröffentlichen.
 ```
 
-`Übernahme` ist `automatisch` oder `nachfragen`. `Für` nennt Tags: Die Regel kommt nur in Projekte, in deren `Regeln.md` oben
-einer davon steht, zum Beispiel `tags: [app]`. Ohne `Für` gilt sie überall. Am einfachsten legst du beides in der App an.
+`Übernahme` ist `automatisch` oder `nachfragen`. Auch bei `automatisch` fragt die App vorher, wenn ein Projekt noch keine `Regeln.md`
+hat, wenn die Regel dort abgelehnt oder geändert wurde oder wenn sie aus einem privaten in ein öffentliches Projekt käme.
 
-Wer in das Projekt mit den allgemeinen Regeln schreiben darf, bestimmt sie mit.
+`Für` nennt Tags, immer mit `#`. Die Regel kommt dann nur in Projekte, die einen dieser Tags haben. Ohne `Für` ist sie für alle Projekte
+gedacht, in die du schreiben darfst und die einen Notizordner haben. Am einfachsten legst du das alles in der App an. Von Hand stehen die Tags eines Projekts ganz oben in seiner `Regeln.md`:
+
+```markdown
+---
+tags: [app]
+---
+```
+
+**Quelle wählen:** Allgemeine Regeln gelten erst, wenn du ihr Projekt in der App ausgewählt hast, unter „Regeln“, „Allgemeine Regeln aus“. Das
+machst du auf jedem Gerät einmal und nach dem Abmelden neu. Legst du die erste allgemeine Regel in der App an, hast du auf diesem Gerät damit schon gewählt.
+Wer in dieses Projekt schreiben darf, bestimmt die Regeln mit. Nimm also nur eines, bei dem du allen vertraust.
+
+Deine Entscheidungen merkt sich die App im Vermerk `diamondgraph-rules` ganz oben in `Regeln.md`. Eine abgelehnte Regel, die nicht im
+Projekt steht, erscheint dort nur als `~` mit Prüfsumme, ohne ihren Titel. Bitte ändere den Vermerk nicht von Hand.
 
 ## App installieren
 
@@ -96,7 +110,7 @@ lokal und braucht Bash und `uv` oder `pipx` (unter Windows Git Bash oder WSL). B
 Nichts aktualisiert sich von selbst, und das ist Absicht: Diese Dateien sagen einer KI, was sie tun
 soll, also solltest du jede Änderung vorher sehen. Abonniere die Releases dieses Repos und sag dann:
 
-> Aktualisiere das DiamondGraph-Notizsystem nach AGENT-SETUP.md in https://github.com/develtronikstudios/DiamondGraphApp. Zeig mir vorher die Änderungen.
+> Aktualisiere das DiamondGraph-Notizsystem nach AGENT-SETUP.md in https://github.com/develtronikstudios/DiamondGraphApp in der neuesten Release-Fassung. Zeig mir vorher die Änderungen.
 
 ## Bevor du anfängst
 

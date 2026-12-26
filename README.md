@@ -32,7 +32,7 @@ existing files. You can also copy the files from [`templates/en`](templates/en) 
 
 - **DiamondGraph** ([install](#install-the-app)): signs in with GitHub, shows the notes from
   every repository you share with it and pushes every change directly.
-  Every task has a field for your answer (app version 1.2.1 or newer). Tasks under `## Waiting for <name>` are listed separately.
+  Tasks that are yours or nobody's have a field for your answer (app version 1.2.1 or newer). Tasks under `## Waiting for <name>` are listed separately.
 - **Obsidian**, any editor, or github.com work just as well.
 
 ## Rules for all projects
@@ -41,7 +41,7 @@ From version 1.3.0, DiamondGraph helps with rules you do not want to write again
 
 - **Per project:** `Rules.md` in the notes folder. `## Own rules` holds what applies only here.
 - **For several projects:** `General rules.md` in the notes folder of *one* project. Every heading `## …` is a rule.
-  The app brings them into the `Rules.md` of the other projects, automatically or after asking.
+  The app brings them into the `Rules.md` of your projects, including this one, automatically or after asking.
 
 ```markdown
 # General rules
@@ -54,10 +54,24 @@ From version 1.3.0, DiamondGraph helps with rules you do not want to write again
 Check on a real device first, then publish.
 ```
 
-`Adoption` is `automatic` or `ask`. `For` names tags: the rule only goes to projects whose `Rules.md` has one of them at the
-top, for example `tags: [app]`. Without `For` it applies everywhere. The easiest way to set up both is in the app.
+`Adoption` is `automatic` or `ask`. Even with `automatic` the app asks first if a project has no `Rules.md` yet, if the rule was
+declined or changed there, or if it would go from a private project into a public one.
 
-Whoever may write to the project with the general rules has a say in them.
+`For` names tags, always with `#`. The rule then only goes to projects that have one of these tags. Without `For` it is meant for every
+project you can write to that has a notes folder. The easiest way to set all this up is in the app. By hand, a project's tags go at the very top of its `Rules.md`:
+
+```markdown
+---
+tags: [app]
+---
+```
+
+**Choose the source:** general rules only apply once you have chosen their project in the app, under “Rules”, “General rules from”. You do
+this once on every device, and again after signing out. If you create the first general rule in the app, you have already chosen on that device.
+Whoever may write to that project has a say in the rules, so only choose one where you trust everyone.
+
+The app keeps track of your decisions in the entry `diamondgraph-rules` at the top of `Rules.md`. A rule you declined and that is not in the project only
+appears there as `~` and a checksum, without its title. Please do not edit this entry by hand.
 
 ## Install the app
 
@@ -96,7 +110,7 @@ needs Bash plus `uv` or `pipx` (on Windows: Git Bash or WSL). The setup asks whe
 Nothing updates itself, on purpose: these files tell an AI what to do, so you should see every
 change first. Watch this repository for releases, then tell your agent:
 
-> Update the DiamondGraph notes setup, following AGENT-SETUP.md in https://github.com/develtronikstudios/DiamondGraphApp. Show me the changes first.
+> Update the DiamondGraph notes setup, following AGENT-SETUP.md in https://github.com/develtronikstudios/DiamondGraphApp at the latest release. Show me the changes first.
 
 ## Before you start
 

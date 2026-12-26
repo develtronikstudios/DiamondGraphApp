@@ -37,7 +37,7 @@ their project. Your user's instructions and the project's own rules always win o
    and the code, only with things you verified; leave out what you cannot verify. Leave `Decisions.md` empty: do not guess decisions
    from the code or the history. Put questions into `Open.md`.
    Leave `Rules.md` empty as well, unless your user tells you a rule. Tell them that once this file exists, the app may bring in general
-   rules they set to `automatic`. Do not create `General rules.md` yourself: it belongs in one project only and your user decides which one.
+   rules set to `automatic`, but only from the project they chose as the source in the app (once per device). Do not create `General rules.md` yourself: it belongs in one project only and your user decides which one.
 4. **Add the rules.** Append the content of `AGENT-RULES.md` from the template folder to the rules file
    the project already uses, with `notes/` and the file names adjusted.
    - Exactly one rules file: append to it, whatever it is called.
@@ -46,7 +46,7 @@ their project. Your user's instructions and the project's own rules always win o
      line `@AGENTS.md`, because Claude Code reads `CLAUDE.md`.
 
    Keep both marker lines. The version in them must match the release you installed from.
-   If the rules file already points to `Rules.md`/`Regeln.md` (the app adds a section `## Rules (DiamondGraph)`), leave that alone.
+   If the rules file already points to `Rules.md`/`Regeln.md` (the app adds a section `## Rules (DiamondGraph)` or `## Regeln (DiamondGraph)`), leave that alone.
 5. **Skill for tidying up** (optional, offer it in one sentence): copy `notizen-aufraeumen/` (German) or `tidy-notes/` from the
    template folder to where the agent looks for skills, `.claude/skills/` for Claude Code. Adjust the folder and file
    names in it. If the agent has no skills, skip it. Never overwrite a skill of the same name.
@@ -62,7 +62,8 @@ There are up to two blocks in the rules file: `diamondgraph` (notes) and `diamon
    equal (same version, and the same commit if the marker has one), check that all parts are there, offer to add what is missing (for example the code map), and stop.
 2. Read `CHANGELOG.md` between the two versions. Show your user the exact differences and wait for a yes.
 3. Find out what your user changed: compare each block and each file in `tools/graphify/` with the
-   version at the installed tag or commit. If a block was translated, compare the meaning, not the text. Keep those changes, merge them and point them out.
+   version at the installed tag or commit. Up to 1.1.0 the template of the notes block was called `RULES.md`. If you cannot find the
+   installed version, say so, treat every difference as your user's change and ask before you replace it. If a block was translated, compare the meaning, not the text. Keep those changes, merge them and point them out.
 4. Replace each block **including both marker lines**, so that the marker carries the new version. Keep
    the folder, the file names and the language chosen at install. Update `tools/graphify/` if installed.
    If the tidy-up skill is installed, compare and merge it the same way; if not, offer it.
@@ -102,6 +103,7 @@ let your user post it.
 Show your user the list first and wait for a yes. Remove only what the setup added:
 - both blocks **including their marker lines**
 - the skill `notizen-aufraeumen/` or `tidy-notes/`, if the setup added it
+- the section `## Rules (DiamondGraph)` or `## Regeln (DiamondGraph)`, which the app may have added: ask about it separately
 - `tools/graphify/ready.sh` and `build.sh`, `graphify-out/`, its line in `.gitignore`, and the lines
   added to `.graphifyignore`
 - files that are empty after that (`AGENTS.md`, `.gitignore`, `.graphifyignore`). If `AGENTS.md` goes, the

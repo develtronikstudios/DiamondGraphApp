@@ -9,7 +9,8 @@ place for people and AI agents.
   build something else.
 - **Rules:** if `notes/Rules.md` exists, read and follow it before working. Under `## General rules` the DiamondGraph app
   (version 1.3.0 or newer) enters rules that apply to several projects. New or changed rules are for people to
-  decide. Never change or delete the `diamondgraph-rules` entry at the very top of the file by hand.
+  decide. Never change or delete the `diamondgraph-rules` entry at the very top of the file by hand; `~` with a
+  checksum stands for a rule that was declined.
 - **After working, in the same commit:** add new decisions at the top of `Decisions.md` (date, who,
   what, why), remove finished points from `Open.md` and add new ones, put pitfalls into `Knowledge.md`.
 - Commit and push only if the user or the project's rules allow it.

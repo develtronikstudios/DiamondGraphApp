@@ -2,12 +2,14 @@
 
 ## 1.2.0
 - New note `Rules.md` / `Regeln.md`: what applies in the project. Agents read and follow it before working.
-- General rules for several projects live in `General rules.md` / `Allgemeine Regeln.md` of one project. The app brings them into the other
-  projects (from version 1.3.0) and keeps track in the entry `diamondgraph-rules`, which agents never change.
-- Rules: put what people are likely to copy in backticks. One tap in the app copies it (from version 1.3.0).
+- General rules for several projects live in `General rules.md` / `Allgemeine Regeln.md` of one project. The app brings them into
+  your projects (from version 1.3.0) and keeps track in the entry `diamondgraph-rules`, which agents never change.
+  They only apply from a project you chose in the app, once on every device and again after signing out. Creating the first general rule in the app counts as choosing.
+  A declined rule that is not in the project is stored in `diamondgraph-rules` only as `~` and a checksum, not with its title.
+- Rules: put what people are likely to copy in backticks. When reading a note in the app, one tap copies it (from version 1.3.0).
 - The template with the rules block for agents is now called `AGENT-RULES.md` (before: `RULES.md`), because `Rules.md` and `RULES.md`
   are the same file on macOS and Windows.
-- **When updating:** offer the new `Rules.md`. Existing notes stay as they are.
+- **When updating:** offer the new `Rules.md` and a link to it in `Start.md`. Other existing notes stay as they are.
 
 ## 1.1.0
 - Rules: tasks are sorted by whose turn it is (`## Waiting for <name>`), people answer right below a task, agents look for

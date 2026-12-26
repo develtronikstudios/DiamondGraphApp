@@ -9,7 +9,8 @@ Das ist der eine gemeinsame Ort dafür, für Menschen und KI-Agenten.
   stillschweigend anders bauen.
 - **Regeln:** Gibt es `notes/Regeln.md`, vor der Arbeit lesen und befolgen. Unter `## Allgemeine Regeln` trägt die App
   DiamondGraph (ab Version 1.3.0) Regeln ein, die für mehrere Projekte gelten. Neue oder geänderte Regeln legt ein Mensch
-  fest. Den Vermerk `diamondgraph-rules` ganz oben in der Datei nie von Hand ändern oder löschen.
+  fest. Den Vermerk `diamondgraph-rules` ganz oben in der Datei nie von Hand ändern oder löschen; `~` mit
+  Prüfsumme steht dort für eine abgelehnte Regel.
 - **Nach der Arbeit, im selben Commit:** neue Entscheidungen oben in `Entscheidungen.md` eintragen
   (Datum, wer, was, warum), Erledigtes aus `Offen.md` streichen und Neues ergänzen, Stolperfallen
   in `Wissen.md`.
