@@ -1,4 +1,4 @@
-# Pitfalls 1.3.0
+# Pitfalls 1.4.0
 
 Mistakes and gaps that really happen when building apps, servers, bots and games, described so generally that they fit any project.
 An AI agent works through them following `SKILL.md`, but you can go through them yourself. Not every entry fits every project.
@@ -221,6 +221,11 @@ An AI agent works through them following `SKILL.md`, but you can go through them
 - **Problem:** Slow work (network search, files, large lists) runs in the part that draws the picture, or a file is written many times per second.
 - **Check:** Measure with many entries on an old device. Watch start, leaving and saving.
 - **Fix:** Move slow work to the background, collect writes, load long lists in parts.
+
+### UI8 Looks like every AI app (since 1.4.0)
+- **Problem:** Without direction you get the average: purple gradient, emojis, the same cards everywhere. It looks cheap and nobody recognises the app.
+- **Check:** Look at a screenshot without name and logo: can you tell what the app is for? Is it written down anywhere which style applies?
+- **Fix:** Agree with the user on a style direction that fits the purpose, and stick to it. The skill `app-style` helps. Never redesign without asking.
 
 ## Data, versions and releases
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+- New optional skill `app-style` / `app-stil`: agrees with you on one of five style directions for your app and records it in the notes, so that it does not
+  look like every other AI-made app. Idea from a reel by [@timbuildingapps](https://www.instagram.com/reel/DhOohfNNjyS/).
+- New entry in the list of pitfalls: UI8.
+- **When updating:** offer the new skill if the project has an interface. Never redesign anything without asking.
+
 ## 1.3.0
 - New: a list of common mistakes and gaps, in [English](templates/en/check-pitfalls/PITFALLS.md) and
   [German](templates/de/fehler-pruefen/FEHLERLISTE.md), with how to check and fix each one. The optional skill `check-pitfalls` / `fehler-pruefen`

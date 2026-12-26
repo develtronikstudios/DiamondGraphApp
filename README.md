@@ -90,6 +90,13 @@ The list does not replace a security review by experts. The AI tells open securi
 **Is an entry missing?** Tell us on [Discord](https://develtronikstudios.com/discord/), in general terms and without details about a
 project where the hole is still open. Please do not describe holes in DiamondGraph itself there in public, write to info@develtronikstudios.com instead.
 
+## So your app does not look AI-made
+
+If you only say "build me an app", you get the average: purple gradient, emojis, equal cards. The skill [app-style](templates/en/app-style/SKILL.md)
+agrees with you on one of five directions (calm, character, atmosphere, data, loud), records it in the notes and builds from there. You can choose it during setup. Then say:
+
+> Agree on a style for the app with me and show me one screen first.
+
 ## Install the app
 
 DiamondGraph is free and needs Android 7 or iOS 16, or newer.

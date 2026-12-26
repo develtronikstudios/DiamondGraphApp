@@ -90,6 +90,13 @@ Die Liste ersetzt keine Sicherheitsprüfung durch Fachleute. Offene Sicherheitsl
 **Dir fehlt ein Eintrag?** Schreib uns auf [Discord](https://develtronikstudios.com/discord/), allgemein und ohne Angaben zu einem
 Projekt, in dem die Lücke noch offen ist. Lücken in DiamondGraph selbst bitte nicht dort öffentlich beschreiben, sondern an info@develtronikstudios.com schreiben.
 
+## Damit deine App nicht nach KI aussieht
+
+Sagst du nur „Bau mir eine App“, bekommst du den Durchschnitt: lila Verlauf, Emojis, gleiche Karten. Der Skill [app-stil](templates/de/app-stil/SKILL.md)
+legt mit dir eine von fünf Richtungen fest (ruhig, Charakter, Atmosphäre, Daten, laut), hält sie in den Notizen fest und baut danach. Du kannst ihn beim Einrichten auswählen. Danach:
+
+> Lege mit mir einen Stil für die App fest und zeig mir zuerst einen Bildschirm.
+
 ## App installieren
 
 DiamondGraph ist kostenlos und läuft ab Android 7 und iOS 16.

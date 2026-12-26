@@ -1,4 +1,4 @@
-# Fehlerliste 1.3.0
+# Fehlerliste 1.4.0
 
 Fehler und Lücken, die beim Bauen von Apps, Servern, Bots und Spielen wirklich vorkommen, so allgemein beschrieben, dass sie für jedes Projekt passen.
 Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgehen. Nicht jeder Eintrag passt zu jedem Projekt.
@@ -221,6 +221,11 @@ Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgeh
 - **Problem:** Langsame Arbeit (Netzsuche, Dateien, große Listen) läuft in dem Teil, der das Bild zeichnet, oder eine Datei wird viele Male pro Sekunde geschrieben.
 - **Prüfen:** Mit vielen Einträgen auf einem alten Gerät messen. Auf Start, Verlassen und Speichern achten.
 - **Beheben:** Langsames in den Hintergrund legen, Schreibvorgänge sammeln, lange Listen in Teilen laden.
+
+### UI8 Sieht aus wie jede KI-App (seit 1.4.0)
+- **Problem:** Ohne Vorgabe entsteht der Durchschnitt: lila Verlauf, Emojis, überall gleiche Karten. Es wirkt billig, und niemand erkennt die App wieder.
+- **Prüfen:** Ein Bildschirmfoto ohne Namen und Logo ansehen: Erkennt man, wofür die App da ist? Ist irgendwo festgehalten, welcher Stil gilt?
+- **Beheben:** Mit dem Nutzer eine Stilrichtung festlegen, die zum Zweck passt, und dabei bleiben. Der Skill `app-stil` hilft dabei. Nie ohne Rückfrage umgestalten.
 
 ## Daten, Versionen und Veröffentlichung
 
