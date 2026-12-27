@@ -110,7 +110,16 @@ DiamondGraph is free and needs Android 7 or iOS 16, or newer.
 If the test link says the app is not available, first check that you are signed in with the account from step 1.
 Right after joining, it can take a while until the link works.
 
-**iPhone:** the app will be in the App Store as soon as Apple has approved it.
+**iPhone and iPad:** [DiamondGraph in the App Store](https://apps.apple.com/app/id6852128404)
+
+**New versions:** Apple and Google review every update before it appears. If this guide mentions a newer version than the one you
+have, that feature arrives with the update. On Android, the test often gets it earlier than the App Store.
+
+**Coming next** (not released yet):
+
+- Deadlines on tasks, with a notification on your device, and a graph of your notes
+- Mac remote for iPhone and iPad: answer requests from Claude Code on your Mac, see its load and control music. It needs iOS 17
+  and a small free Mac app that we will offer on our website. The setup guide is in the app.
 
 There is more about the app at [develtronikstudios.com/diamondgraph](https://develtronikstudios.com/diamondgraph/).
 

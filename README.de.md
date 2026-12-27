@@ -110,7 +110,16 @@ DiamondGraph ist kostenlos und läuft ab Android 7 und iOS 16.
 Zeigt der Testlink, dass die App nicht verfügbar ist, prüfe zuerst, ob du mit dem Konto aus Schritt 1 angemeldet
 bist. Direkt nach dem Beitritt kann es etwas dauern, bis der Link geht.
 
-**iPhone:** Die App erscheint im App Store, sobald Apple sie freigegeben hat.
+**iPhone und iPad:** [DiamondGraph im App Store](https://apps.apple.com/app/id6852128404)
+
+**Neue Versionen:** Apple und Google prüfen jedes Update, bevor es erscheint. Nennt diese Anleitung eine neuere Version als deine,
+kommt die Funktion mit dem Update. Im Test für Android ist sie oft früher da als im App Store.
+
+**Als Nächstes** (noch nicht erschienen):
+
+- Fristen an Aufgaben mit Mitteilung auf deinem Gerät und ein Graph deiner Notizen
+- Mac-Fernsteuerung für iPhone und iPad: Fragen von Claude Code auf deinem Mac beantworten, Auslastung sehen und Musik steuern. Dafür
+  brauchst du iOS 17 und eine kleine kostenlose Mac-App, die es auf unserer Website geben wird. Die Anleitung steht in der App.
 
 Mehr zur App steht auf [develtronikstudios.com/diamondgraph](https://develtronikstudios.com/diamondgraph/).
 
