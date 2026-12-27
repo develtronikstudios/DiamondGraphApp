@@ -32,7 +32,7 @@ Die KI zeigt dir ihren Plan, wartet auf dein Ja und legt dann die Notizen an. Vo
 
 - **DiamondGraph** ([installieren](#app-installieren)): meldet sich mit GitHub an, zeigt die Notizen
   aus allen Repos, die du dafür freigibst, und pusht jede Änderung direkt.
-  Unter deinen Aufgaben und denen ohne Namen ist ein Feld für deine Antwort (ab App-Version 1.2.1). Aufgaben unter `## Wartet auf <Name>` zeigt sie getrennt an.
+  Die offenen Aufgaben aller Projekte stehen in einer Liste, jede mit einem Feld für deine Antwort. Aufgaben mit Frist stehen oben, dazu kommt auf Wunsch eine Mitteilung (ab App-Version 1.4.0).
 - **Obsidian**, jeder Editor oder github.com gehen genauso.
 
 ## Regeln für alle Projekte
@@ -110,16 +110,22 @@ DiamondGraph ist kostenlos und läuft ab Android 7 und iOS 16.
 Zeigt der Testlink, dass die App nicht verfügbar ist, prüfe zuerst, ob du mit dem Konto aus Schritt 1 angemeldet
 bist. Direkt nach dem Beitritt kann es etwas dauern, bis der Link geht.
 
-**iPhone und iPad:** [DiamondGraph im App Store](https://apps.apple.com/app/id6852128404)
+**iPhone und iPad:** [DiamondGraph im App Store](https://apps.apple.com/app/id6852128404).
 
-**Neue Versionen:** Apple und Google prüfen jedes Update, bevor es erscheint. Nennt diese Anleitung eine neuere Version als deine,
-kommt die Funktion mit dem Update. Im Test für Android ist sie oft früher da als im App Store.
+### Was in welcher Version steckt
 
-**Als Nächstes** (noch nicht erschienen):
+Die nächsten Versionen sind noch nicht in den Stores. Google und Apple müssen sie erst prüfen und freigeben, deshalb kann die Fassung dort älter sein als das, was
+diese Anleitung beschreibt. Welche Version du hast, steht in der App ganz unten in den Einstellungen.
 
-- Fristen an Aufgaben mit Mitteilung auf deinem Gerät und ein Graph deiner Notizen
-- Mac-Fernsteuerung für iPhone und iPad: Fragen von Claude Code auf deinem Mac beantworten, Auslastung sehen und Musik steuern. Dafür
-  brauchst du iOS 17 und eine kleine kostenlose Mac-App, die es auf unserer Website geben wird. Die Anleitung steht in der App.
+| Version | Neu |
+|---|---|
+| 1.2.1 | Ein Feld für deine Antwort unter jeder Aufgabe, Notizordner je Projekt wählbar |
+| 1.3.0 | Regeln für alle Projekte, eigene Regeln je Projekt, Tags, Code mit einem Tipp kopieren |
+| 1.4.0 (kommt) | Fristen mit Mitteilung, alle offenen Aufgaben in einer Liste, ein Graph je Projekt |
+| 1.5.0 (kommt) | Mac-Fernsteuerung für iPhone und iPad ab iOS 17: Fragen von Claude Code auf deinem Mac beantworten, Musik steuern, Programme öffnen |
+
+Für die Mac-Fernsteuerung brauchst du auf dem Mac ein kleines, kostenloses Gegenstück. Den Link ergänzen wir hier, wenn 1.5.0 erscheint. Es kommt von unserer
+Website, nicht aus dem Mac App Store.
 
 Mehr zur App steht auf [develtronikstudios.com/diamondgraph](https://develtronikstudios.com/diamondgraph/).
 

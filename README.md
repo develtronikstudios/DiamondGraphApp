@@ -32,7 +32,7 @@ existing files. You can also copy the files from [`templates/en`](templates/en) 
 
 - **DiamondGraph** ([install](#install-the-app)): signs in with GitHub, shows the notes from
   every repository you share with it and pushes every change directly.
-  Tasks that are yours or nobody's have a field for your answer (app version 1.2.1 or newer). Tasks under `## Waiting for <name>` are listed separately.
+  It lists the open tasks of all projects, each with a field for your answer, tasks with a deadline first, with a notification if you like (from app version 1.4.0).
 - **Obsidian**, any editor, or github.com work just as well.
 
 ## Rules for all projects
@@ -110,16 +110,21 @@ DiamondGraph is free and needs Android 7 or iOS 16, or newer.
 If the test link says the app is not available, first check that you are signed in with the account from step 1.
 Right after joining, it can take a while until the link works.
 
-**iPhone and iPad:** [DiamondGraph in the App Store](https://apps.apple.com/app/id6852128404)
+**iPhone and iPad:** [DiamondGraph in the App Store](https://apps.apple.com/app/id6852128404).
 
-**New versions:** Apple and Google review every update before it appears. If this guide mentions a newer version than the one you
-have, that feature arrives with the update. On Android, the test often gets it earlier than the App Store.
+### What is in which version
 
-**Coming next** (not released yet):
+The next versions are not in the stores yet. Google and Apple have to review them first, so what you get there now may be older than what this guide describes.
+You can see the version of your app at the bottom of the settings.
 
-- Deadlines on tasks, with a notification on your device, and a graph of your notes
-- Mac remote for iPhone and iPad: answer requests from Claude Code on your Mac, see its load and control music. It needs iOS 17
-  and a small free Mac app that we will offer on our website. The setup guide is in the app.
+| Version | New |
+|---|---|
+| 1.2.1 | A field for your answer below every task, choose the notes folder for each project |
+| 1.3.0 | Rules for all projects, own rules for each project, tags, copy code with one tap |
+| 1.4.0 (coming) | Deadlines with a notification, all open tasks in one list, a graph for each project |
+| 1.5.0 (coming) | Mac remote for iPhone and iPad with iOS 17: answer Claude Code requests on your Mac, control music, open apps |
+
+The Mac remote needs a small free companion app on your Mac. We will link it here when 1.5.0 is released. It will come from our website, not from the Mac App Store.
 
 There is more about the app at [develtronikstudios.com/diamondgraph](https://develtronikstudios.com/diamondgraph/).
 
