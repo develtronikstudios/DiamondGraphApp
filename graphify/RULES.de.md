@@ -1,4 +1,4 @@
-<!-- diamondgraph-map:start 1.4.0 -->
+<!-- diamondgraph-map:start 1.4.1 -->
 ## Code-Karte (graphify)
 
 `graphify-out/` enthält eine Karte des Codes. Sie wird lokal gebaut und nicht committet. Fehlt sie

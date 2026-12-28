@@ -1,4 +1,4 @@
-# Fehlerliste 1.4.0
+# Fehlerliste 1.4.1
 
 Fehler und Lücken, die beim Bauen von Apps, Servern, Bots und Spielen wirklich vorkommen, so allgemein beschrieben, dass sie für jedes Projekt passen.
 Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgehen. Nicht jeder Eintrag passt zu jedem Projekt.
@@ -59,9 +59,19 @@ Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgeh
 - **Prüfen:** `' OR 1=1`, `; ls` und `../` mit lokalen Testdaten ausprobieren. Nach Befehlen suchen, die aus Textstücken gebaut werden.
 - **Beheben:** Abfragen mit Parametern, Programme mit einer Liste von Argumenten starten und nur Pfade zulassen, die nach dem Auflösen noch im vorgesehenen Ordner liegen.
 
+### IN11 Fremde Felder werden mitgespeichert (seit 1.4.1)
+- **Problem:** Der Server schreibt alles aus der Anfrage in die Datenbank. Wer ein Feld wie `role` oder `ownerId` dazuschickt, macht sich zum Admin oder übernimmt fremde Einträge.
+- **Prüfen:** Beim Anlegen und Ändern zusätzliche Felder mitschicken (`"role": "admin"`, `"id"`, `"credits"`) und nachsehen, was gespeichert wurde. Nach Stellen suchen, die den ganzen Inhalt der Anfrage weiterreichen.
+- **Beheben:** Nur eine feste Liste von Feldern einzeln übernehmen. Rolle, Besitzer, Guthaben und Zeitstempel setzt immer der Server.
+
+### IN12 Nutzer bestimmen, was der Server abruft (seit 1.4.1)
+- **Problem:** Der Server lädt eine Adresse, die jemand eingibt (Vorschaubild, Import, Webhook-Ziel). Darüber lassen sich interne Dienste und Zugangsdaten des Cloud-Anbieters erreichen.
+- **Prüfen:** Abrufe suchen, deren Adresse aus einer Eingabe stammt. Lokal `http://127.0.0.1`, `http://169.254.169.254` und eine Seite versuchen, die dorthin weiterleitet.
+- **Beheben:** Am besten nur feste Hosts erlauben. Geht das nicht: nur `https:`, private und lokale Adressen nach der Namensauflösung sperren, genau die geprüfte Adresse abrufen und bei jeder Weiterleitung neu prüfen.
+
 ## Schlüssel, Anmeldung und Rechte
 
-**Wann:** AU1 passt immer, AU8 bei jedem Server, die übrigen nur bei Konten oder Rollen.
+**Wann:** AU1 passt immer, AU8 bei jedem Server, AU10 bei jedem Server, den Webseiten aufrufen, AU11, wenn andere Dienste Meldungen schicken, die übrigen nur bei Konten oder Rollen.
 
 ### AU1 Geheimes im Repo oder in der App
 - **Problem:** Schlüssel, Passwörter oder Signaturschlüssel stehen im Code, in der Git-Historie, in der fertigen App, in einem öffentlichen Webordner oder im Protokoll.
@@ -103,9 +113,24 @@ Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgeh
 - **Prüfen:** Nach `http:`, `ftp:` und Optionen suchen, die das Zertifikat nicht prüfen, und die Einstellungen der Datenbank ansehen.
 - **Beheben:** Verschlüsseln und die Gegenstelle prüfen. Ports nur für die Adressen öffnen, die sie brauchen.
 
+### AU9 Fremde Seiten lösen Aktionen aus (seit 1.4.1)
+- **Problem:** Die Anmeldung steckt in einem Cookie, das der Browser von selbst mitschickt. Eine fremde Seite kann dann im Namen des Besuchers etwas ändern oder löschen (CSRF).
+- **Prüfen:** Die Aktion mit gültigem Cookie, aber ohne Token und mit fremdem `Origin` abschicken. Geht sie durch, fehlt der Schutz. Nach Links suchen, die schon beim Aufrufen (GET) etwas ändern.
+- **Beheben:** Bei Anmeldung per Cookie für jede Änderung ein Token verlangen, das zur Sitzung gehört, dazu `SameSite` am Cookie. GET darf nie etwas ändern. Wer sein Token selbst in der Kopfzeile schickt, hat das Problem nicht.
+
+### AU10 Jede Webseite darf Antworten lesen (seit 1.4.1)
+- **Problem:** Weil der Browser eine Anfrage blockiert, wird CORS ganz geöffnet: Der Server gibt jede Herkunft zurück und erlaubt dazu Cookies. Dann lesen fremde Seiten die Daten angemeldeter Besucher.
+- **Prüfen:** Eine Anfrage mit `Origin: https://example.com` schicken. Steht genau diese Adresse in `Access-Control-Allow-Origin` und dazu `Access-Control-Allow-Credentials: true`?
+- **Beheben:** Eine feste Liste eigener Adressen, vollständig verglichen und nicht nur am Anfang oder Ende. `*` nur für Routen ohne Cookies. CORS ersetzt nie die Anmeldung, denn außerhalb des Browsers gilt es nicht.
+
+### AU11 Webhooks werden ungeprüft geglaubt (seit 1.4.1)
+- **Problem:** Eine Route nimmt Meldungen eines anderen Dienstes an („bezahlt“, „Konto gelöscht“), ohne zu prüfen, ob sie wirklich von dort kommen.
+- **Prüfen:** Eine erfundene Meldung ohne und mit falscher Unterschrift schicken, dann eine echte zweimal. Was passiert, wenn das Geheimnis in den Einstellungen fehlt?
+- **Beheben:** Die Unterschrift über den unveränderten Inhalt prüfen, alte Zeitstempel ablehnen und jede Meldung nur einmal verarbeiten. Fehlt das Geheimnis, alles ablehnen.
+
 ## Inhalte anzeigen und Apps ausliefern
 
-**Wann:** WE2 und WE3 nur bei installierten Apps, WE5 nur bei Servern im lokalen Netz.
+**Wann:** WE2 und WE3 nur bei installierten Apps, WE5 nur bei Servern im lokalen Netz, WE8 nur mit Cloud-Datenbank oder Cloud-Dateispeicher.
 
 ### WE1 Fremder Text wird zu Code
 - **Problem:** Namen, Chat, Spielstände oder Servertexte landen als HTML in der Seite. Oft werden Anführungszeichen in Attributen vergessen.
@@ -142,9 +167,14 @@ Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgeh
 - **Prüfen:** Einen privaten Titel durch die App verfolgen. Wo taucht er draußen auf?
 - **Beheben:** Dort neutrale Texte benutzen. Nachfragen, bevor etwas von privat nach öffentlich geht. Links oder Kennungen statt Inhalte protokollieren und Protokolle nach fester Zeit löschen.
 
+### WE8 Datenbank oder Dateispeicher steht allen offen (seit 1.4.1)
+- **Problem:** Bei Diensten, die die App direkt anspricht, bleiben Testregeln stehen: Jeder darf Tabellen lesen oder Dateien auflisten. Der öffentliche Schlüssel dafür steckt in jeder App.
+- **Prüfen:** Mit dem öffentlichen Schlüssel aus der App, aber ohne Anmeldung und danach mit einem zweiten Testkonto, fremde Einträge und Dateien lesen und ändern.
+- **Beheben:** Erst alles sperren, dann je Tabelle und Ordner erlauben, was der Besitzer darf. Private Dateien nur über Links ausgeben, die bald ablaufen. Den Schlüssel mit vollen Rechten nur auf dem Server benutzen.
+
 ## KI-Funktionen und Bots
 
-**Wann:** AI1 und AI2 nur, wenn das Projekt ein Sprachmodell benutzt, AI3, wenn KIs darin arbeiten.
+**Wann:** AI1, AI2 und AI4 nur, wenn das Projekt ein Sprachmodell benutzt, AI3, wenn KIs darin arbeiten.
 
 ### AI1 Fremder Text gibt der KI Befehle
 - **Problem:** Nachrichten, Dateien oder Webseiten enthalten Anweisungen und das Modell befolgt sie.
@@ -160,6 +190,11 @@ Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgeh
 - **Problem:** Wer in ein gemeinsames Repo schreiben darf, kann Regeln oder Antworten ändern, die eine KI in anderen Projekten ausführt.
 - **Prüfen:** Auf welche Dateien hören deine KIs und wer darf dort schreiben?
 - **Beheben:** Die Quelle der Regeln selbst wählen. Änderungen vorher zeigen lassen. Was veröffentlicht, Geld kostet oder löscht, bestätigt ein Mensch.
+
+### AI4 Die KI darf mehr als nötig (seit 1.4.1)
+- **Problem:** Das Modell hat Werkzeuge, die löschen, senden, bezahlen oder frei in der Datenbank suchen, oder es sieht Daten, die der Fragende nicht sehen darf.
+- **Prüfen:** Alle Werkzeuge und Daten des Modells auflisten. Annehmen, ein Angreifer steuert es: Was wäre das Schlimmste, das passiert?
+- **Beheben:** Nur Werkzeuge geben, die die Aufgabe braucht, am besten nur lesende. Das Modell bekommt höchstens die Rechte des Fragenden, geprüft im Code und nicht im Prompt. Was sich nicht zurücknehmen lässt, bestätigt ein Mensch.
 
 ## Fehler, die niemand bemerkt
 

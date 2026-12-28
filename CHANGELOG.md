@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1
+- Seven new entries in the list of pitfalls about security: IN11 (extra fields are saved), IN12 (users decide what the server fetches), AU9 (CSRF),
+  AU10 (CORS), AU11 (webhooks), WE8 (open cloud database or storage) and AI4 (AI with too many rights).
+- **When updating:** if the skill `check-pitfalls` / `fehler-pruefen` is installed, offer to check the new entries.
+
 ## 1.4.0
 - New optional skill `app-style` / `app-stil`: agrees with you on one of five style directions for your app and records it in the notes, so that it does not
   look like every other AI-made app. Idea from a reel by [@timbuildingapps](https://www.instagram.com/reel/DhOohfNNjyS/).

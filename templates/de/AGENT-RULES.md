@@ -1,4 +1,4 @@
-<!-- diamondgraph:start 1.4.0 -->
+<!-- diamondgraph:start 1.4.1 -->
 ## Projektnotizen
 
 Entscheidungen, offene Punkte und Projektwissen stehen als einfache Markdown-Dateien in `notes/`.

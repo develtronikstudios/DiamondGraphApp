@@ -1,4 +1,4 @@
-# Pitfalls 1.4.0
+# Pitfalls 1.4.1
 
 Mistakes and gaps that really happen when building apps, servers, bots and games, described so generally that they fit any project.
 An AI agent works through them following `SKILL.md`, but you can go through them yourself. Not every entry fits every project.
@@ -59,9 +59,19 @@ An AI agent works through them following `SKILL.md`, but you can go through them
 - **Check:** Try `' OR 1=1`, `; ls` and `../` with local test data. Look for commands built from pieces of text.
 - **Fix:** Use query parameters, start programs with a list of arguments, and allow only paths that still lie in the intended folder after resolving them.
 
+### IN11 Extra fields are saved too (since 1.4.1)
+- **Problem:** The server writes everything from the request into the database. Whoever adds a field like `role` or `ownerId` becomes an admin or takes over entries of others.
+- **Check:** When creating and changing things, send extra fields (`"role": "admin"`, `"id"`, `"credits"`) and look at what was saved. Look for places that pass on the whole request body.
+- **Fix:** Take over only a fixed list of fields, one by one. Role, owner, credits and timestamps are always set by the server.
+
+### IN12 Users decide what the server fetches (since 1.4.1)
+- **Problem:** The server loads an address somebody typed in (preview image, import, webhook target). That way internal services and credentials of the cloud provider can be reached.
+- **Check:** Find calls whose address comes from input. Locally, try `http://127.0.0.1`, `http://169.254.169.254` and a page that redirects there.
+- **Fix:** Best allow only fixed hosts. If that is not possible: only `https:`, block private and local addresses after resolving the name, connect to exactly the address you checked, and check again on every redirect.
+
 ## Keys, sign-in and permissions
 
-**When:** AU1 fits every project, AU8 every server, the others only if there are accounts or roles.
+**When:** AU1 fits every project, AU8 every server, AU10 every server that websites call, AU11 if other services send messages, the others only if there are accounts or roles.
 
 ### AU1 Secrets in the repository or the app
 - **Problem:** Keys, passwords or signing keys are in the code, the Git history, the built app, a public web folder or a log.
@@ -103,9 +113,24 @@ An AI agent works through them following `SKILL.md`, but you can go through them
 - **Check:** Look for `http:`, `ftp:` and options that skip the certificate check, and at the database settings.
 - **Fix:** Encrypt and verify the other side. Open ports only for the addresses that need them.
 
+### AU9 Other sites trigger actions (since 1.4.1)
+- **Problem:** The sign-in is a cookie that the browser sends by itself. A foreign page can then change or delete something in the name of the visitor (CSRF).
+- **Check:** Send the action with a valid cookie, but without a token and with a foreign `Origin`. If it goes through, the protection is missing. Look for links that already change something when opened (GET).
+- **Fix:** With sign-in by cookie, ask for a token bound to the session with every change, and set `SameSite` on the cookie. GET must never change anything. If your client puts its token into a header itself, you do not have this problem.
+
+### AU10 Every website may read answers (since 1.4.1)
+- **Problem:** Because the browser blocks a request, CORS is opened completely: the server returns any origin and allows cookies as well. Foreign pages can then read the data of signed-in visitors.
+- **Check:** Send a request with `Origin: https://example.com`. Is exactly this address in `Access-Control-Allow-Origin`, together with `Access-Control-Allow-Credentials: true`?
+- **Fix:** Use a fixed list of your own addresses, compared in full and not only at the start or end. `*` only for routes without cookies. CORS never replaces sign-in, because it does not apply outside the browser.
+
+### AU11 Webhooks are believed unchecked (since 1.4.1)
+- **Problem:** A route accepts messages from another service ("paid", "account deleted") without checking that they really come from there.
+- **Check:** Send an invented message without a signature and with a wrong one, then a real one twice. What happens if the secret is missing in the settings?
+- **Fix:** Verify the signature over the unchanged body, refuse old timestamps and process every message only once. If the secret is missing, refuse everything.
+
 ## Showing content and shipping apps
 
-**When:** WE2 and WE3 only for installed apps, WE5 only for servers in the local network.
+**When:** WE2 and WE3 only for installed apps, WE5 only for servers in the local network, WE8 only with a cloud database or cloud file storage.
 
 ### WE1 Foreign text becomes code
 - **Problem:** Names, chat, saved games or server texts end up as HTML in the page. Often quotes in attributes are forgotten.
@@ -142,9 +167,14 @@ An AI agent works through them following `SKILL.md`, but you can go through them
 - **Check:** Follow a private title through the app. Where does it show up outside?
 - **Fix:** Use neutral texts there. Ask before something goes from private to public. Log links or IDs instead of contents, and delete logs after a set time.
 
+### WE8 Database or file storage is open to everyone (since 1.4.1)
+- **Problem:** With services the app talks to directly, test rules stay in place: everyone may read tables or list files. The public key for this is inside every app.
+- **Check:** With the public key from the app, first without signing in and then with a second test account, read and change entries and files of others.
+- **Fix:** Block everything first, then allow per table and folder what the owner may do. Hand out private files only through links that expire soon. Use the key with full rights only on the server.
+
 ## AI features and bots
 
-**When:** AI1 and AI2 only if the project uses a language model, AI3 if AI agents work in it.
+**When:** AI1, AI2 and AI4 only if the project uses a language model, AI3 if AI agents work in it.
 
 ### AI1 Foreign text gives the AI orders
 - **Problem:** Messages, files or web pages contain instructions and the model follows them.
@@ -160,6 +190,11 @@ An AI agent works through them following `SKILL.md`, but you can go through them
 - **Problem:** Whoever can write to a shared repository can change rules or answers that an AI agent carries out in other projects.
 - **Check:** Which files do your agents obey, and who can write to them?
 - **Fix:** Choose the source of rules yourself. Have changes shown before they apply. Let a person confirm whatever publishes, costs money or deletes.
+
+### AI4 The AI may do more than it needs (since 1.4.1)
+- **Problem:** The model has tools that delete, send, pay or search the database freely, or it sees data the person asking may not see.
+- **Check:** List all tools and data of the model. Assume an attacker controls it: what is the worst that could happen?
+- **Fix:** Give it only the tools the task needs, read-only if possible. The model gets at most the rights of the person asking, checked in code and not in the prompt. Whatever cannot be undone is confirmed by a person.
 
 ## Errors nobody notices
 

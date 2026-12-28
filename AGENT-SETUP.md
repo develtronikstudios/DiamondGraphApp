@@ -4,7 +4,7 @@ You are an AI coding agent and your user asked you to set up or update the Diamo
 their project. Your user's instructions and the project's own rules always win over this file.
 
 ## Ground rules
-- Work from a release tag of this repository (`v1.4.0`), not from the default branch. The file `VERSION`
+- Work from a release tag of this repository (`v1.4.1`), not from the default branch. The file `VERSION`
   holds the same number without the `v`. If there is no release, tell your user and ask whether to continue with the
   default branch (update: compare with `VERSION` there). In that case add the commit to the markers,
   for example `1.0.0+30ce535`, so that a later update knows what was installed.
