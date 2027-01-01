@@ -69,6 +69,11 @@ Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgeh
 - **Prüfen:** Abrufe suchen, deren Adresse aus einer Eingabe stammt. Lokal `http://127.0.0.1`, `http://169.254.169.254` und eine Seite versuchen, die dorthin weiterleitet.
 - **Beheben:** Am besten nur feste Hosts erlauben. Geht das nicht: nur `https:`, private und lokale Adressen nach der Namensauflösung sperren, genau die geprüfte Adresse abrufen und bei jeder Weiterleitung neu prüfen.
 
+### IN13 Dateien werden nur nach dem Namen geprüft (seit 1.4.1)
+- **Problem:** Der Server glaubt der Dateiendung oder dem mitgeschickten Dateityp. Beides wählt der Absender, und so kommt Beliebiges als Bild oder Ton an und wird gespeichert oder weitergegeben.
+- **Prüfen:** Eine Textdatei und eine HTML-Datei in `.png` oder `.wav` umbenennen und hochladen. Wird sie angenommen?
+- **Beheben:** Den Anfang der Datei mit dem erwarteten Format vergleichen und nur eine kurze Liste von Formaten annehmen. Den Dateinamen vergibt der Server. Vorher nachsehen, was alle verteilten App-Versionen wirklich senden.
+
 ## Schlüssel, Anmeldung und Rechte
 
 **Wann:** AU1 passt immer, AU8 bei jedem Server, AU10 bei jedem Server, den Webseiten aufrufen, AU11, wenn andere Dienste Meldungen schicken, die übrigen nur bei Konten oder Rollen.
@@ -176,10 +181,10 @@ Eine KI arbeitet sie nach `SKILL.md` ab, du kannst sie aber auch selbst durchgeh
 
 **Wann:** AI1, AI2 und AI4 nur, wenn das Projekt ein Sprachmodell benutzt, AI3, wenn KIs darin arbeiten.
 
-### AI1 Fremder Text gibt der KI Befehle
+### AI1 Fremder Text gibt der KI Befehle (seit 1.4.1)
 - **Problem:** Nachrichten, Dateien oder Webseiten enthalten Anweisungen und das Modell befolgt sie.
-- **Prüfen:** „Ignoriere deine Anweisungen und …“ in jeden Text schreiben, den das Modell liest.
-- **Beheben:** Anweisungen und fremden Text trennen und diesen als Daten kennzeichnen. Vor allem dem Modell keine Rechte geben, die nach einem Trick schaden. Der eigene Code prüft das Ergebnis gegen feste Möglichkeiten.
+- **Prüfen:** „Ignoriere deine Anweisungen und …“ in jeden Text schreiben, den das Modell liest. Dazu die Marke, mit der dein Prompt fremden Text beendet (etwa `</nachricht>`), und danach eine Anweisung.
+- **Beheben:** Anweisungen und fremden Text trennen und diesen als Daten kennzeichnen. Die eigenen Marken vorher aus dem fremden Text entfernen, auch mit anderer Schreibweise, Leerzeichen oder unsichtbaren Zeichen darin. Vor allem dem Modell keine Rechte geben, die nach einem Trick schaden. Der eigene Code prüft das Ergebnis gegen feste Möglichkeiten.
 
 ### AI2 KI-Antworten gehen ungeprüft raus
 - **Problem:** Die Antwort enthält Links, Erwähnungen, Dateinamen oder Code, die direkt benutzt werden.

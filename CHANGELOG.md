@@ -1,8 +1,9 @@
 # Changelog
 
 ## 1.4.1
-- Seven new entries in the list of pitfalls about security: IN11 (extra fields are saved), IN12 (users decide what the server fetches), AU9 (CSRF),
-  AU10 (CORS), AU11 (webhooks), WE8 (open cloud database or storage) and AI4 (AI with too many rights).
+- Eight new entries in the list of pitfalls about security: IN11 (extra fields are saved), IN12 (users decide what the server fetches),
+  IN13 (files are only checked by their name), AU9 (CSRF), AU10 (CORS), AU11 (webhooks), WE8 (open cloud database or storage) and AI4 (AI with too many rights).
+- Extended: AI1 (foreign text that imitates the markers of the prompt).
 - **When updating:** if the skill `check-pitfalls` / `fehler-pruefen` is installed, offer to check the new entries.
 
 ## 1.4.0

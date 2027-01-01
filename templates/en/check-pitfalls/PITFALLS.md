@@ -69,6 +69,11 @@ An AI agent works through them following `SKILL.md`, but you can go through them
 - **Check:** Find calls whose address comes from input. Locally, try `http://127.0.0.1`, `http://169.254.169.254` and a page that redirects there.
 - **Fix:** Best allow only fixed hosts. If that is not possible: only `https:`, block private and local addresses after resolving the name, connect to exactly the address you checked, and check again on every redirect.
 
+### IN13 Files are only checked by their name (since 1.4.1)
+- **Problem:** The server believes the file ending or the file type sent along. The sender chooses both, so anything can arrive as an image or a sound and get saved or passed on.
+- **Check:** Rename a text file and an HTML file to `.png` or `.wav` and upload them. Are they accepted?
+- **Fix:** Compare the beginning of the file with the expected format and accept only a short list of formats. The server chooses the file name. First look up what all app versions in use really send.
+
 ## Keys, sign-in and permissions
 
 **When:** AU1 fits every project, AU8 every server, AU10 every server that websites call, AU11 if other services send messages, the others only if there are accounts or roles.
@@ -176,10 +181,10 @@ An AI agent works through them following `SKILL.md`, but you can go through them
 
 **When:** AI1, AI2 and AI4 only if the project uses a language model, AI3 if AI agents work in it.
 
-### AI1 Foreign text gives the AI orders
+### AI1 Foreign text gives the AI orders (since 1.4.1)
 - **Problem:** Messages, files or web pages contain instructions and the model follows them.
-- **Check:** Write "ignore your instructions and …" into every text the model reads.
-- **Fix:** Keep instructions and foreign text apart and mark the latter as data. Above all, give the model no rights that would hurt if it was tricked. Let your code check the result against fixed choices.
+- **Check:** Write "ignore your instructions and …" into every text the model reads. Also try the marker your prompt uses to end foreign text (such as `</message>`), followed by an instruction.
+- **Fix:** Keep instructions and foreign text apart and mark the latter as data. Remove your own markers from the foreign text first, also when written differently, with spaces or with invisible characters in them. Above all, give the model no rights that would hurt if it was tricked. Let your code check the result against fixed choices.
 
 ### AI2 AI answers go out unchecked
 - **Problem:** The answer contains links, mentions, file names or code that is used directly.
