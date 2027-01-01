@@ -112,6 +112,10 @@ Right after joining, it can take a while until the link works.
 
 **iPhone and iPad:** [DiamondGraph in the App Store](https://apps.apple.com/app/id6852128404).
 
+**Mac:** [DiamondGraph for Mac](https://develtronikstudios.com/diamondgraph/mac/), a free download from our website.
+
+**Windows and Linux:** [DiamondGraph for Windows and Linux](https://develtronikstudios.com/diamondgraph/desktop/), a free download from our website. These two versions are new and have seen little testing so far. The Windows installer is not signed, so Windows shows a warning on first start.
+
 ### What is in which version
 
 The next versions are not in the stores yet. Google and Apple have to review them first, so what you get there now may be older than what this guide describes.
